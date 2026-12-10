@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0b0b0d"/>
+      <stop offset="50%" style="stop-color:#12090b"/>
+      <stop offset="100%" style="stop-color:#0a0f16"/>
+    </linearGradient>
+    <linearGradient id="red" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff4a58"/>
+      <stop offset="100%" style="stop-color:#c80f1f"/>
+    </linearGradient>
+    <linearGradient id="silver" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f2f4f7"/>
+      <stop offset="100%" style="stop-color:#8a9099"/>
+    </linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <!-- grid -->
+  <g stroke="#ffffff" stroke-width="0.6" opacity="0.05">
+    <path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200M0 540h1200"/>
+    <path d="M100 0v630M200 0v630M300 0v630M400 0v630M500 0v630M600 0v630M700 0v630M800 0v630M900 0v630M1000 0v630M1100 0v630"/>
+  </g>
+  <!-- red glow -->
+  <ellipse cx="820" cy="320" rx="260" ry="220" fill="#ff1528" opacity="0.08"/>
+  <ellipse cx="820" cy="320" rx="160" ry="140" fill="#ff1528" opacity="0.08"/>
+  <!-- circuit lines -->
+  <g filter="url(#glow)" opacity="0.7">
+    <line x1="80" y1="470" x2="360" y2="470" stroke="#ff1528" stroke-width="1.5"/>
+    <line x1="360" y1="470" x2="360" y2="540" stroke="#ff1528" stroke-width="1.5"/>
+    <line x1="700" y1="140" x2="940" y2="140" stroke="#087BFF" stroke-width="1.2"/>
+    <line x1="940" y1="140" x2="940" y2="240" stroke="#087BFF" stroke-width="1.2"/>
+  </g>
+  <!-- phoenix -->
+  <g transform="translate(860,300)" filter="url(#glow)">
+    <path d="M0 -95 L17 -55 L54 -68 L30 -28 L85 -10 L30 2 L52 52 L5 22 L0 72 L-5 22 L-52 52 L-30 2 L-85 -10 L-30 -28 L-54 -68 L-17 -55 Z" fill="url(#red)"/>
+    <path d="M0 -48 L12 -20 L38 -28 L20 -5 L55 5 L20 12 L32 42 L2 22 L0 52 L-2 22 L-32 42 L-20 12 L-55 5 L-20 -5 L-38 -28 L-12 -20 Z" fill="#1a0a0c"/>
+    <path d="M0 -28 L7 -10 L22 -14 L12 0 L32 5 L12 10 L18 26 L0 14 L0 30 L0 14 L-18 26 L-12 10 L-32 5 L-12 0 L-22 -14 L-7 -10 Z" fill="url(#silver)"/>
+    <path d="M-75 0 C-105 -15 -130 -35 -138 -65 C-112 -48 -92 -42 -68 -32" fill="none" stroke="url(#red)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M75 0 C105 -15 130 -35 138 -65 C112 -48 92 -42 68 -32" fill="none" stroke="url(#red)" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-60 20 C-95 28 -120 45 -132 72 C-105 50 -80 40 -48 40" fill="none" stroke="#087BFF" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+    <path d="M60 20 C95 28 120 45 132 72 C105 50 80 40 48 40" fill="none" stroke="#087BFF" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+  </g>
+  <!-- text -->
+  <text x="90" y="250" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="118" fill="#d7dbe2" letter-spacing="8">BS <tspan fill="#FF1528">VYNE</tspan></text>
+  <text x="94" y="305" font-family="Arial, sans-serif" font-weight="700" font-size="24" fill="#aeb3bc" letter-spacing="16">DREAM  •  BUILD  •  GROW</text>
+  <text x="94" y="390" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#f0f1f3" letter-spacing="2">DIGITAL SOLUTIONS FOR A</text>
+  <text x="94" y="432" font-family="Arial, sans-serif" font-weight="700" font-size="34" fill="#FF1528" letter-spacing="2">SMARTER TOMORROW</text>
+  <text x="94" y="500" font-family="Arial, sans-serif" font-size="20" fill="#9a9ea7" letter-spacing="2">Innovative Technology  •  Creative Marketing  •  Complete Business Support</text>
+  <line x1="90" y1="540" x2="260" y2="540" stroke="#FF1528" stroke-width="3"/>
+</svg>

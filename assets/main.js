@@ -1,0 +1,192 @@
+/* BS VYNE — shared interactions */
+(function () {
+  const header = document.querySelector('.site-header');
+  const hamburger = document.querySelector('.hamburger');
+  const drawer = document.querySelector('.mobile-drawer');
+  const langSwitch = document.querySelector('.lang-switch');
+  const langBtn = document.querySelector('.lang-btn');
+  const langMenu = document.querySelector('.lang-menu');
+
+  // Header scroll
+  function onScroll() {
+    if (!header) return;
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  if (hamburger && drawer) {
+    hamburger.addEventListener('click', () => {
+      const open = drawer.classList.toggle('open');
+      hamburger.classList.toggle('open', open);
+      hamburger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    drawer.querySelectorAll('a.nav-link').forEach(a => {
+      a.addEventListener('click', () => {
+        drawer.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // Desktop lang dropdown
+  if (langBtn && langSwitch) {
+    langBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      langSwitch.classList.toggle('open');
+      langBtn.setAttribute('aria-expanded', langSwitch.classList.contains('open') ? 'true' : 'false');
+    });
+    document.addEventListener('click', () => {
+      langSwitch.classList.remove('open');
+      if (langBtn) langBtn.setAttribute('aria-expanded', 'false');
+    });
+    if (langMenu) langMenu.addEventListener('click', e => e.stopPropagation());
+  }
+
+  // Language handling
+  const supported = ['en', 'th', 'ar', 'fr'];
+  function getLang() {
+    const p = new URLSearchParams(window.location.search).get('lang');
+    if (supported.includes(p)) return p;
+    try { const s = localStorage.getItem('bsvyne_lang'); if (supported.includes(s)) return s; } catch (e) {}
+    return 'en';
+  }
+  function setLang(lang, push) {
+    if (!supported.includes(lang)) lang = 'en';
+    try { localStorage.setItem('bsvyne_lang', lang); } catch (e) {}
+    const url = new URL(window.location.href);
+    if (lang === 'en') url.searchParams.delete('lang'); else url.searchParams.set('lang', lang);
+    if (push) { window.history.replaceState({}, '', url); }
+    applyLang(lang);
+    // update links to preserve lang
+    document.querySelectorAll('a[data-preserve-lang]').forEach(a => {
+      const u = new URL(a.getAttribute('href'), window.location.origin);
+      if (lang === 'en') u.searchParams.delete('lang'); else u.searchParams.set('lang', lang);
+      a.setAttribute('href', u.pathname + u.search + u.hash);
+    });
+  }
+  function applyLang(lang) {
+    document.documentElement.lang = lang === 'ar' ? 'ar' : lang;
+    document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    document.body.classList.toggle('rtl', lang === 'ar');
+    // swap text nodes
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      const val = (window.I18N && window.I18N[lang] && window.I18N[lang][key]) ||
+                  (window.I18N && window.I18N.en && window.I18N.en[key]);
+      if (val != null) {
+        if (el.hasAttribute('data-i18n-html')) el.innerHTML = val;
+        else el.textContent = val;
+      }
+    });
+    // placeholders
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+      const key = el.getAttribute('data-i18n-placeholder');
+      const val = (window.I18N && window.I18N[lang] && window.I18N[lang][key]) ||
+                  (window.I18N && window.I18N.en && window.I18N.en[key]);
+      if (val != null) el.setAttribute('placeholder', val);
+    });
+    // options
+    document.querySelectorAll('[data-i18n-option]').forEach(el => {
+      const key = el.getAttribute('data-i18n-option');
+      const val = (window.I18N && window.I18N[lang] && window.I18N[lang][key]) ||
+                  (window.I18N && window.I18N.en && window.I18N.en[key]);
+      if (val != null) el.textContent = val;
+    });
+    // active states
+    document.querySelectorAll('[data-lang]').forEach(el => {
+      el.classList.toggle('active', el.getAttribute('data-lang') === lang);
+    });
+    const label = { en: '🇬🇧 EN', th: '🇹🇭 TH', ar: '🇸🇦 AR', fr: '🇫🇷 FR' };
+    const current = document.querySelector('.lang-current');
+    if (current) current.textContent = label[lang] || label.en;
+    // title
+    const titleKey = document.body.getAttribute('data-page-title-key');
+    if (titleKey && window.I18N && window.I18N[lang] && window.I18N[lang][titleKey]) {
+      document.title = window.I18N[lang][titleKey];
+    }
+  }
+
+  // wire up lang buttons
+  document.querySelectorAll('[data-lang]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const lang = btn.getAttribute('data-lang');
+      setLang(lang, true);
+      if (langSwitch) langSwitch.classList.remove('open');
+      if (drawer && hamburger) { drawer.classList.remove('open'); hamburger.classList.remove('open'); }
+    });
+  });
+
+  // init
+  const initial = getLang();
+  setLang(initial, true);
+
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => io.observe(el));
+  } else {
+    revealEls.forEach(el => el.classList.add('visible'));
+  }
+
+  // Portfolio filter
+  const filterBtns = document.querySelectorAll('.filter-btn[data-filter]');
+  const projCards = document.querySelectorAll('.proj-card[data-cat]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.getAttribute('data-filter');
+      filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+      projCards.forEach(card => {
+        const cat = card.getAttribute('data-cat');
+        const show = f === 'all' || cat === f;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  // Contact form (demo handler)
+  const form = document.getElementById('contactForm');
+  if (form) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = document.getElementById('formStatus');
+      const name = form.querySelector('[name="name"]');
+      const email = form.querySelector('[name="email"]');
+      const msg = form.querySelector('[name="message"]');
+      if (!name.value.trim() || !email.value.trim() || !msg.value.trim()) {
+        if (status) { status.textContent = (window.I18N && window.I18N[getLang()] || {}).form_required || 'Please fill in required fields.'; status.className = 'form-status err'; }
+        return;
+      }
+      // mailto fallback
+      const subject = encodeURIComponent('BS VYNE Inquiry - ' + (form.querySelector('[name="service"]')?.value || 'General'));
+      const body = encodeURIComponent(
+        'Name: ' + name.value + '\n' +
+        'Business: ' + (form.querySelector('[name="business"]')?.value || '') + '\n' +
+        'Email: ' + email.value + '\n' +
+        'Phone/WhatsApp: ' + (form.querySelector('[name="phone"]')?.value || '') + '\n' +
+        'Country: ' + (form.querySelector('[name="country"]')?.value || '') + '\n' +
+        'Service: ' + (form.querySelector('[name="service"]')?.value || '') + '\n' +
+        'Budget: ' + (form.querySelector('[name="budget"]')?.value || '') + '\n\n' +
+        msg.value
+      );
+      window.location.href = 'mailto:hello@bsvyne.com?subject=' + subject + '&body=' + body;
+      if (status) { status.textContent = (window.I18N && window.I18N[getLang()] || {}).form_ok || 'Your email app will open to send the inquiry.'; status.className = 'form-status ok'; }
+      form.reset();
+    });
+  }
+
+  // Back to top
+  const topBtn = document.getElementById('backToTop');
+  if (topBtn) {
+    window.addEventListener('scroll', () => { topBtn.classList.toggle('show', window.scrollY > 600); }, { passive: true });
+    topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  }
+})();
