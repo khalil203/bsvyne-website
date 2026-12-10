@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title data-i18n="title_404">404 | BS VYNE</title>
+  <meta name="description" content="Page not found — BS VYNE.">
+  <meta name="theme-color" content="#05060a">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/emblem-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/emblem-sm.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="assets/i18n.js"></script>
+  <script defer src="assets/main.js"></script>
+</head>
+<body data-page-title-key="title_404" class="nf-page">
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" data-preserve-lang aria-label="BS VYNE home">
+        <img class="brand-wing" src="assets/ref/wing.png" alt="" width="52" height="43">
+        <span class="brand-text">
+          <span class="brand-name">BSVYNE</span>
+          <span class="brand-tag" data-i18n="hero_tagline">Dream • Build • Grow</span>
+        </span>
+      </a>
+      <div style="flex:1"></div>
+      <div class="lang-inline" aria-label="Language">
+        <button data-lang="th"><span class="fl">🇹🇭</span> TH</button>
+        <button data-lang="en" class="active"><span class="fl">🇬🇧</span> EN</button>
+        <button data-lang="ar"><span class="fl">🇸🇦</span> AR</button>
+        <button data-lang="fr"><span class="fl">🇫🇷</span> FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="nf-wrap">
+    <p class="eyebrow" data-i18n="nf_eyebrow">Error 404</p>
+    <h1 class="nf-code" aria-hidden="true">404</h1>
+    <h2 class="nf-title" data-i18n-html="nf_title">PAGE <span class="red">NOT FOUND</span></h2>
+    <p class="nf-text" data-i18n="nf_text">The page you're looking for doesn't exist or has moved. Let's get you back on track.</p>
+    <div class="nf-actions">
+      <a class="btn btn-primary" href="index.html" data-preserve-lang data-i18n="nf_home">Back to Home</a>
+      <a class="btn btn-outline" href="contact.html" data-preserve-lang data-i18n="nf_contact">Contact Us</a>
+    </div>
+  </main>
+
+  <footer class="nf-foot">
+    <img src="assets/ref/wing.png" alt="" width="40" height="33">
+    <span>© 2026 BS VYNE</span>
+  </footer>
+
+  <style>
+    .nf-page{display:flex;flex-direction:column;min-height:100vh}
+    .nf-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 22px 40px}
+    .nf-code{font-family:var(--font-display);font-weight:900;font-size:clamp(110px,22vw,220px);line-height:.85;margin:6px 0 4px;letter-spacing:.02em;
+      background:linear-gradient(180deg,#ffffff 0%,#cfd6e4 34%,#8b93a5 52%,#e9eef8 62%,#aab2c4 78%,#5b6172 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(212,23,42,.35))}
+    .nf-title{font-family:var(--font-display);font-weight:800;font-size:clamp(22px,3.4vw,36px);margin:0 0 14px}
+    .nf-text{color:var(--muted);max-width:520px;margin:0 0 26px;font-size:15px;line-height:1.6}
+    .nf-actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    .nf-foot{display:flex;align-items:center;justify-content:center;gap:10px;padding:22px;color:var(--muted-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08)}
+  </style>
+</body>
+</html>

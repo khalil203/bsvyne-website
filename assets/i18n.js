@@ -712,3 +712,42 @@ window.I18N = {
 };
   for (const l in x){ if(!window.I18N[l]) window.I18N[l]={}; Object.assign(window.I18N[l], x[l]); }
 })();
+
+/* ---- 404 page ---- */
+(function(){
+  const x = {
+  "en": {
+    "title_404": "404 | BS VYNE",
+    "nf_eyebrow": "Error 404",
+    "nf_title": "PAGE <span class=\"red\">NOT FOUND</span>",
+    "nf_text": "The page you're looking for doesn't exist or has moved. Let's get you back on track.",
+    "nf_home": "Back to Home",
+    "nf_contact": "Contact Us"
+  },
+  "th": {
+    "title_404": "404 | BS VYNE",
+    "nf_eyebrow": "ข้อผิดพลาด 404",
+    "nf_title": "ไม่พบ<span class=\"red\">หน้านี้</span>",
+    "nf_text": "หน้าที่คุณกำลังมองหาไม่มีอยู่หรือถูกย้ายแล้ว ให้เราพาคุณกลับไป",
+    "nf_home": "กลับหน้าหลัก",
+    "nf_contact": "ติดต่อเรา"
+  },
+  "ar": {
+    "title_404": "404 | BS VYNE",
+    "nf_eyebrow": "خطأ 404",
+    "nf_title": "الصفحة <span class=\"red\">غير موجودة</span>",
+    "nf_text": "الصفحة التي تبحث عنها غير موجودة أو تم نقلها. لنعد بك إلى المسار.",
+    "nf_home": "العودة للرئيسية",
+    "nf_contact": "تواصل معنا"
+  },
+  "fr": {
+    "title_404": "404 | BS VYNE",
+    "nf_eyebrow": "Erreur 404",
+    "nf_title": "PAGE <span class=\"red\">INTROUVABLE</span>",
+    "nf_text": "La page que vous cherchez n'existe pas ou a été déplacée. Revenons sur la bonne voie.",
+    "nf_home": "Retour à l'accueil",
+    "nf_contact": "Nous contacter"
+  }
+};
+  for (const l in x){ if(!window.I18N[l]) window.I18N[l]={}; Object.assign(window.I18N[l], x[l]); }
+})();
