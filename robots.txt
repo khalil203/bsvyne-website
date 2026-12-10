@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://bsvyne.pages.dev/sitemap.xml
