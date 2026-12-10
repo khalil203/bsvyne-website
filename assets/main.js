@@ -72,8 +72,8 @@
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.body.classList.toggle('rtl', lang === 'ar');
     // swap text nodes
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
+    document.querySelectorAll('[data-i18n],[data-i18n-html]').forEach(el => {
+      const key = el.getAttribute('data-i18n') || el.getAttribute('data-i18n-html');
       const val = (window.I18N && window.I18N[lang] && window.I18N[lang][key]) ||
                   (window.I18N && window.I18N.en && window.I18N.en[key]);
       if (val != null) {
@@ -181,6 +181,31 @@
       if (status) { status.textContent = (window.I18N && window.I18N[getLang()] || {}).form_ok || 'Your email app will open to send the inquiry.'; status.className = 'form-status ok'; }
       form.reset();
     });
+  }
+
+  // Portfolio carousel
+  const pfTrack = document.getElementById('pfTrack');
+  if (pfTrack) {
+    const pfCarousel = document.getElementById('pfCarousel');
+    const pfPrev = pfCarousel && pfCarousel.querySelector('.car-arrow.prev');
+    const pfNext = pfCarousel && pfCarousel.querySelector('.car-arrow.next');
+    const pfDots = Array.from(document.querySelectorAll('#pfDots button'));
+    const rtl = () => getComputedStyle(pfTrack).direction === 'rtl';
+    const step = () => pfTrack.clientWidth * 0.85;
+    const go = (dir) => pfTrack.scrollBy({ left: (rtl() ? -dir : dir) * step(), behavior: 'smooth' });
+    if (pfPrev) pfPrev.addEventListener('click', () => go(-1));
+    if (pfNext) pfNext.addEventListener('click', () => go(1));
+    pfTrack.addEventListener('scroll', () => {
+      const max = pfTrack.scrollWidth - pfTrack.clientWidth;
+      let ratio = max > 0 ? Math.abs(pfTrack.scrollLeft) / max : 0;
+      const i = Math.min(pfDots.length - 1, Math.round(ratio * (pfDots.length - 1)));
+      pfDots.forEach((d, k) => d.classList.toggle('active', k === i));
+    }, { passive: true });
+    pfDots.forEach((d, i) => d.addEventListener('click', () => {
+      const max = pfTrack.scrollWidth - pfTrack.clientWidth;
+      const left = (i / (pfDots.length - 1)) * max;
+      pfTrack.scrollTo({ left: rtl() ? -left : left, behavior: 'smooth' });
+    }));
   }
 
   // Back to top

@@ -13,71 +13,84 @@
   <link rel="apple-touch-icon" href="assets/emblem-sm.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Anuphan:wght@300;400;500;600;700&family=Caveat:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,600&family=Caveat:wght@600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body data-page-title-key="title_contact">
   <header class="site-header">
-    <div class="container nav">
+    <div class="header-inner">
       <a class="brand" href="index.html" data-preserve-lang aria-label="BS VYNE home">
-        <img class="brand-logo" src="assets/emblem-sm.webp" alt="BS VYNE logo">
-        <span class="brand-name">BS <span>VYNE</span></span>
+        <img class="brand-wing" src="assets/ref/wing.png" alt="" width="52" height="43">
+        <span class="brand-text">
+          <span class="brand-name">BSVYNE</span>
+          <span class="brand-tag" data-i18n="hero_tagline">Dream • Build • Grow</span>
+        </span>
       </a>
-      <div class="nav-desktop">
-        <nav class="nav-links" aria-label="Primary navigation">
-          <a class="nav-link" href="index.html" data-preserve-lang data-i18n="nav_home">Home</a>
-          <a class="nav-link" href="services.html" data-preserve-lang data-i18n="nav_services">Services</a>
-          <a class="nav-link" href="solutions.html" data-preserve-lang data-i18n="nav_solutions">Solutions</a>
-          <a class="nav-link" href="portfolio.html" data-preserve-lang data-i18n="nav_portfolio">Portfolio</a>
-          <a class="nav-link" href="about.html" data-preserve-lang data-i18n="nav_about">About</a>
-          <a class="nav-link active" href="contact.html" data-preserve-lang data-i18n="nav_contact">Contact</a>
-        </nav>
-        <div class="nav-right">
-          <a class="nav-cta" href="contact.html" data-preserve-lang data-i18n="cta_start">Start a project</a>
-          <div class="lang-switch">
-            <button class="lang-btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Select language">
-              <span class="lang-current">🇬🇧 EN</span>
-              <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 4l4 4 4-4"/></svg>
-            </button>
-            <div class="lang-menu" role="listbox" aria-label="Language options">
-              <button class="lang-option" data-lang="th" role="option">🇹🇭 ไทย</button>
-              <button class="lang-option" data-lang="en" role="option">🇬🇧 English</button>
-              <button class="lang-option" data-lang="ar" role="option">🇸🇦 العربية</button>
-              <button class="lang-option" data-lang="fr" role="option">🇫🇷 Français</button>
-            </div>
-          </div>
-        </div>
-      </div>
-      <button class="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileDrawer">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-    <div class="mobile-drawer" id="mobileDrawer">
-      <nav class="mobile-nav-links" aria-label="Mobile navigation">
-        <a class="nav-link" href="index.html" data-preserve-lang data-i18n="nav_home">Home</a>
-        <a class="nav-link" href="services.html" data-preserve-lang data-i18n="nav_services">Services</a>
-        <a class="nav-link" href="solutions.html" data-preserve-lang data-i18n="nav_solutions">Solutions</a>
-        <a class="nav-link" href="portfolio.html" data-preserve-lang data-i18n="nav_portfolio">Portfolio</a>
-        <a class="nav-link" href="about.html" data-preserve-lang data-i18n="nav_about">About</a>
-        <a class="nav-link active" href="contact.html" data-preserve-lang data-i18n="nav_contact">Contact</a>
+      <nav class="nav-desktop" aria-label="Primary">
+        <a class="nav-link" href="index.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><path d="M3 10 12 3l9 7"/><path d="M5 9v11h14V9"/></svg>
+          <span data-i18n="nav_home">Home</span>
+        </a>
+        <a class="nav-link" href="services.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span data-i18n="nav_services">Services</span>
+        </a>
+        <a class="nav-link" href="solutions.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><path d="M12 3 2 8l10 5 10-5-10-5Z"/><path d="m2 13 10 5 10-5"/></svg>
+          <span data-i18n="nav_solutions">Solutions</span>
+        </a>
+        <a class="nav-link" href="portfolio.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          <span data-i18n="nav_portfolio">Portfolio</span>
+        </a>
+        <a class="nav-link" href="about.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 14 0v1"/></svg>
+          <span data-i18n="nav_about">About</span>
+        </a>
+        <a class="nav-link active" href="contact.html" data-preserve-lang>
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          <span data-i18n="nav_contact">Contact</span>
+        </a>
       </nav>
-      <a class="nav-cta" href="contact.html" data-preserve-lang data-i18n="cta_start">Start a project</a>
-      <span class="lang-label" data-i18n="nav_language">LANGUAGE</span>
-      <div class="mobile-langs">
-        <button class="mobile-lang-btn" data-lang="th">🇹🇭 ไทย</button>
-        <button class="mobile-lang-btn" data-lang="en">🇬🇧 English</button>
-        <button class="mobile-lang-btn" data-lang="ar">🇸🇦 العربية</button>
-        <button class="mobile-lang-btn" data-lang="fr">🇫🇷 Français</button>
+      <div class="header-right">
+        <div class="lang-inline" aria-label="Language">
+          <button data-lang="th"><span class="fl">🇹🇭</span> TH</button>
+          <button data-lang="en" class="active"><span class="fl">🇬🇧</span> EN</button>
+          <button data-lang="ar"><span class="fl">🇸🇦</span> AR</button>
+          <button data-lang="fr"><span class="fl">🇫🇷</span> FR</button>
+        </div>
+        <button class="hamburger" aria-label="Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
       </div>
     </div>
   </header>
 
+  <div class="mobile-drawer">
+    <nav class="mobile-nav-links" aria-label="Mobile">
+      <a class="nav-link" href="index.html" data-preserve-lang data-i18n="nav_home">Home</a>
+      <a class="nav-link" href="services.html" data-preserve-lang data-i18n="nav_services">Services</a>
+      <a class="nav-link" href="solutions.html" data-preserve-lang data-i18n="nav_solutions">Solutions</a>
+      <a class="nav-link" href="portfolio.html" data-preserve-lang data-i18n="nav_portfolio">Portfolio</a>
+      <a class="nav-link" href="about.html" data-preserve-lang data-i18n="nav_about">About</a>
+      <a class="nav-link active" href="contact.html" data-preserve-lang data-i18n="nav_contact">Contact</a>
+    </nav>
+    <div class="mobile-langs">
+      <button data-lang="th">🇹🇭 TH</button>
+      <button data-lang="en" class="active">🇬🇧 EN</button>
+      <button data-lang="ar">🇸🇦 AR</button>
+      <button data-lang="fr">🇫🇷 FR</button>
+    </div>
+    <a class="btn btn-red" href="contact.html" data-preserve-lang><span data-i18n="cta_start">Start a project</span><span class="arr">›</span></a>
+  </div>
+
+
   <section class="page-hero">
     <div class="container page-hero-inner">
-      <p class="breadcrumb"><a href="index.html" data-preserve-lang data-i18n="nav_home">Home</a> <span class="sep">/</span> <span>Contact</span></p>
-      <p class="eyebrow">Contact</p>
-      <h1>LET'S BUILD SOMETHING <span class="red">GREAT</span></h1>
-      <p>Tell us about your project. We'll get back to you with a practical next step.</p>
+      <p class="breadcrumb"><a href="index.html" data-preserve-lang data-i18n="nav_home">Home</a> <span class="sep">/</span> <span data-i18n="nav_contact">Contact</span></p>
+      <p class="eyebrow" data-i18n="ph_contact_eyebrow">Contact</p>
+      <h1 data-i18n-html="ph_contact_h1">LET'S BUILD SOMETHING <span class="red">GREAT</span></h1>
+      <p data-i18n="ph_contact_lead">Tell us about your project. We'll get back to you with a practical next step.</p>
     </div>
   </section>
 
@@ -89,19 +102,19 @@
         <p data-i18n="cta_desc">Get in touch today for a consultation and let's build something powerful together.</p>
         <div class="contact-detail">
           <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16v12H4z"/><path d="M22 6l-10 7L2 6"/></svg></div>
-          <div><p class="contact-detail-label">EMAIL</p><p class="contact-detail-value"><a href="mailto:hello@bsvyne.com">hello@bsvyne.com</a></p></div>
+          <div><p class="contact-detail-label" data-i18n="cd_email_l">Email</p><p class="contact-detail-value"><a href="mailto:hello@bsvyne.com">hello@bsvyne.com</a></p></div>
         </div>
         <div class="contact-detail">
           <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.9v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.17 11.8 19.8 19.8 0 0 1 1.11 3.14 2 2 0 0 1 3.09 1h3a2 2 0 0 1 2 1.72c.13 1 .37 1.98.72 2.92a2 2 0 0 1-.45 2.11L7.09 9a16 16 0 0 0 6.91 6.91l1.27-1.27a2 2 0 0 1 2.11-.45c.94.35 1.92.59 2.92.72A2 2 0 0 1 22 16.9z"/></svg></div>
-          <div><p class="contact-detail-label">WHATSAPP</p><p class="contact-detail-value"><a href="https://wa.me/66900000000" target="_blank" rel="noopener">+66 90 000 0000</a> <span style="color:#7e838c;font-size:0.8rem;">(placeholder)</span></p></div>
+          <div><p class="contact-detail-label" data-i18n="cd_wa_l">WhatsApp</p><p class="contact-detail-value"><a href="https://wa.me/66900000000" target="_blank" rel="noopener">+66 90 000 0000</a> <span style="color:#7e838c;font-size:0.8rem;">(placeholder)</span></p></div>
         </div>
         <div class="contact-detail">
           <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></div>
-          <div><p class="contact-detail-label">LOCATION</p><p class="contact-detail-value" data-i18n="footer_location">Thailand / International</p></div>
+          <div><p class="contact-detail-label" data-i18n="cd_loc_l">Location</p><p class="contact-detail-value" data-i18n="footer_location">Thailand / International</p></div>
         </div>
         <div class="contact-detail">
           <div class="contact-detail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
-          <div><p class="contact-detail-label">RESPONSE</p><p class="contact-detail-value">Within 24-48 hours</p></div>
+          <div><p class="contact-detail-label" data-i18n="cd_resp_l">Response</p><p class="contact-detail-value" data-i18n="cd_resp_v">Within 24-48 hours</p></div>
         </div>
         <a class="wa-btn" href="https://wa.me/66900000000" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.3c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1l-.8 1c-.1.2-.3.2-.5.1-.7-.3-1.4-.7-2-1.2-.6-.5-1.1-1.1-1.5-1.8-.1-.2-.1-.4.1-.5l.7-.8c.1-.1.1-.3.2-.4 0-.1 0-.3-.1-.4l-.9-2.1c-.2-.5-.5-.4-.7-.4h-.6c-.2 0-.5.1-.7.3-.7.7-1 1.6-1 2.5 0 .5.1 1 .3 1.5.4 1 1 1.9 1.7 2.7.8 1 1.8 1.8 2.9 2.4 1.1.6 2.2 1 3.4 1.1.9 0 1.8-.3 2.5-.9.3-.3.5-.7.6-1.1v-.6c-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i18n="form_wa">WhatsApp Us</span></a>
       </div>
@@ -149,63 +162,46 @@
   </section>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a class="brand" href="index.html" data-preserve-lang>
-          <img class="brand-logo" src="assets/emblem-sm.webp" alt="BS VYNE logo">
-          <span class="brand-name">BS <span>VYNE</span></span>
-        </a>
-        <p class="footer-tagline">DREAM • BUILD • GROW</p>
-        <p data-i18n="footer_desc">Digital solutions for a smarter tomorrow. We help businesses build, grow, and thrive in the digital world.</p>
-        <div class="footer-socials">
-          <a class="social-btn" href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46H15.2c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
-          <a class="social-btn" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 2C4.24 2 2 4.24 2 7v10c0 2.76 2.24 5 5 5h10c2.76 0 5-2.24 5-5V7c0-2.76-2.24-5-5-5H7zm0 2h10c1.66 0 3 1.34 3 3v10c0 1.66-1.34 3-3 3H7c-1.66 0-3-1.34-3-3V7c0-1.66 1.34-3 3-3zm11 1.5a1 1 0 1 0 0 2 1 1 0 0 0 0-2zM12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6z"/></svg></a>
-          <a class="social-btn" href="https://www.tiktok.com/" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 1.7 1.2 3.2 2.6 4.2 1 .8 2.2 1.3 3.4 1.4V12c-1.8 0-3.6-.5-5.1-1.4v5.7c0 3.6-2.9 6.7-6.7 6.7S4 19.9 4 16.2s2.9-6.7 6.7-6.7c.4 0 .8 0 1.2.1v3.5c-.4-.1-.8-.2-1.2-.2-1.8 0-3.2 1.5-3.2 3.3s1.4 3.3 3.2 3.3 3.2-1.5 3.2-3.3V3h2.6z"/></svg></a>
-          <a class="social-btn" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.11-2.13C19.55 3.56 12 3.56 12 3.56s-7.55 0-9.39.51A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .61 5.8 3 3 0 0 0 2.11 2.13c1.84.51 9.39.51 9.39.51s7.55 0 9.39-.51a3 3 0 0 0 2.11-2.13A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
-          <a class="social-btn" href="https://www.linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM3.56 20.45h3.56V9H3.56v11.45z"/></svg></a>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="index.html" data-preserve-lang aria-label="BS VYNE home">
+            <img class="brand-wing" src="assets/ref/wing.png" alt="" width="64" height="53">
+            <span class="brand-name">BSVYNE</span>
+          </a>
+          <span class="footer-tagline" data-i18n="hero_tagline">Dream • Build • Grow</span>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="index.html" data-preserve-lang data-i18n="nav_home">Home</a><span class="sep">|</span>
+          <a href="services.html" data-preserve-lang data-i18n="nav_services">Services</a><span class="sep">|</span>
+          <a href="solutions.html" data-preserve-lang data-i18n="nav_solutions">Solutions</a><span class="sep">|</span>
+          <a href="portfolio.html" data-preserve-lang data-i18n="nav_portfolio">Portfolio</a><span class="sep">|</span>
+          <a href="about.html" data-preserve-lang data-i18n="nav_about">About</a><span class="sep">|</span>
+          <a href="contact.html" data-preserve-lang data-i18n="nav_contact">Contact</a>
+        </nav>
+        <div class="footer-right">
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13 10h3l.5-3H13V5.5c0-.9.3-1.5 1.6-1.5H17V1.2C16.6 1.1 15.5 1 14.3 1 11.9 1 10.3 2.5 10.3 5.1V7H7.5v3h2.8v10H13V10Z"/></svg></a>
+            <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23 12s0-3.5-.4-5.1a2.7 2.7 0 0 0-1.9-1.9C19 4.5 12 4.5 12 4.5s-7 0-8.7.5A2.7 2.7 0 0 0 1.4 6.9C1 8.5 1 12 1 12s0 3.5.4 5.1a2.7 2.7 0 0 0 1.9 1.9c1.7.5 8.7.5 8.7.5s7 0 8.7-.5a2.7 2.7 0 0 0 1.9-1.9C23 15.5 23 12 23 12ZM9.8 15.5v-7l6 3.5-6 3.5Z"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.5 1h-3v13.2a2.6 2.6 0 1 1-2.2-2.6V8.5a5.7 5.7 0 1 0 5.2 5.7V8.6a7.3 7.3 0 0 0 4.2 1.3V6.8a4.2 4.2 0 0 1-4.2-4.2V1Z"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4a3.8 3.8 0 0 1-1.4-.9 3.8 3.8 0 0 1-.9-1.4c-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.3.8-.4.4-.6.8-.8 1.3-.2.4-.3 1-.4 2.1-.1 1.3-.1 1.7-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.3.4.4.8.6 1.3.8.4.2 1 .3 2.1.4 1.3.1 1.7.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.3-.8.4-.4.6-.8.8-1.3.2-.4.3-1 .4-2.1.1-1.3.1-1.7.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.7-.4-2.1a3.5 3.5 0 0 0-.8-1.3 3.5 3.5 0 0 0-1.3-.8c-.4-.2-1-.3-2.1-.4-1.3-.1-1.7-.1-4.8-.1Zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8Zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2Zm6.2-8.2a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0Z"/></svg></a>
+            <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.8c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21h-4V9Z"/></svg></a>
+          </div>
+          <div class="footer-langs">
+            <button data-lang="th"><span class="fl">🇹🇭</span> TH</button>
+            <button data-lang="en" class="active"><span class="fl">🇬🇧</span> EN</button>
+            <button data-lang="ar"><span class="fl">🇸🇦</span> AR</button>
+            <button data-lang="fr"><span class="fl">🇫🇷</span> FR</button>
+          </div>
         </div>
       </div>
-      <div class="footer-col">
-        <h4 data-i18n="footer_nav">Navigation</h4>
-        <ul>
-          <li><a href="index.html" data-preserve-lang data-i18n="nav_home">Home</a></li>
-          <li><a href="services.html" data-preserve-lang data-i18n="nav_services">Services</a></li>
-          <li><a href="solutions.html" data-preserve-lang data-i18n="nav_solutions">Solutions</a></li>
-          <li><a href="portfolio.html" data-preserve-lang data-i18n="nav_portfolio">Portfolio</a></li>
-          <li><a href="about.html" data-preserve-lang data-i18n="nav_about">About</a></li>
-          <li><a href="contact.html" data-preserve-lang data-i18n="nav_contact">Contact</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 data-i18n="footer_services">Services</h4>
-        <ul>
-          <li><a href="services.html#web" data-preserve-lang data-i18n="svc1_title">Website & Web Development</a></li>
-          <li><a href="services.html#marketing" data-preserve-lang data-i18n="svc2_title">Digital Marketing & SEO</a></li>
-          <li><a href="services.html#mobile" data-preserve-lang data-i18n="svc3_title">Mobile App Development</a></li>
-          <li><a href="services.html#cloud" data-preserve-lang data-i18n="svc4_title">Cloud & IT Solutions</a></li>
-          <li><a href="services.html#security" data-preserve-lang data-i18n="svc5_title">Cybersecurity</a></li>
-          <li><a href="services.html#consulting" data-preserve-lang data-i18n="svc6_title">Business Consulting</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4 data-i18n="footer_contact">Contact</h4>
-        <p class="footer-contact-item"><a href="mailto:hello@bsvyne.com">hello@bsvyne.com</a></p>
-        <p class="footer-contact-item"><a href="https://wa.me/66900000000" target="_blank" rel="noopener">WhatsApp: +66 90 000 0000</a> <span style="color:#6f757e;font-size:0.78rem;">(placeholder)</span></p>
-        <p class="footer-contact-item" data-i18n="footer_location">Thailand / International</p>
-        <p class="footer-contact-item"><a href="contact.html" data-preserve-lang data-i18n="footer_consult">Request a Consultation</a></p>
-      </div>
-    </div>
-    <div class="container footer-bottom">
-      <p class="footer-copy">Copyright © 2026 BS VYNE. All rights reserved.</p>
-      <div class="footer-bottom-links">
-        <a href="privacy.html" data-preserve-lang data-i18n="footer_privacy">Privacy Policy</a>
-        <a href="terms.html" data-preserve-lang data-i18n="footer_terms">Terms & Conditions</a>
+      <div class="footer-bottom">
+        <span class="footer-copy" data-i18n="footer_rights">© 2026 BS VYNE. All rights reserved.</span>
       </div>
     </div>
   </footer>
-  <button class="back-to-top" id="backToTop" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
   <script src="assets/i18n.js"></script>
   <script src="assets/main.js"></script>
 </body>
