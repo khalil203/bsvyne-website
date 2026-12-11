@@ -728,8 +728,8 @@ h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height
 .thumb-app{background-image:url("assets/ref/proj-app.webp")}
 .thumb-analytics{background-image:url("assets/ref/proj-dash.webp")}
 .thumb-corp{background-image:url("assets/ref/proj-web.webp")}
-.thumb-resto{background-image:url("assets/ref/proj-web.webp")}
-.thumb-pos{background-image:url("assets/ref/proj-dash.webp")}
+.thumb-resto{background-image:url("assets/ref/proj-resto.webp")}
+.thumb-pos{background-image:url("assets/ref/proj-pos.webp")}
 .proj-badge.blue{background:rgba(28,90,220,.92)}
 
 /* contact extras */
