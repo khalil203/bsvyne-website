@@ -751,3 +751,54 @@ window.I18N = {
 };
   for (const l in x){ if(!window.I18N[l]) window.I18N[l]={}; Object.assign(window.I18N[l], x[l]); }
 })();
+
+/* ---- portfolio extra examples ---- */
+(function(){
+  const x = {
+  "en": {
+    "proj7_cat": "HOSPITALITY",
+    "proj7_title": "Hotel Booking Platform",
+    "proj7_desc": "A conversion-focused booking engine with live availability, room comparison and secure checkout.",
+    "proj8_cat": "EDUCATION",
+    "proj8_title": "E-Learning Platform",
+    "proj8_desc": "A modern course platform with video lessons, progress tracking and instructor dashboards.",
+    "proj9_cat": "FINTECH",
+    "proj9_title": "Crypto Wallet App",
+    "proj9_desc": "A secure mobile wallet concept with portfolio tracking, instant swaps and biometric access."
+  },
+  "th": {
+    "proj7_cat": "โรงแรมและที่พัก",
+    "proj7_title": "แพลตฟอร์มจองโรงแรม",
+    "proj7_desc": "ระบบจองที่เน้นการปิดการขาย พร้อมห้องว่างแบบเรียลไทม์ เปรียบเทียบห้อง และชำระเงินอย่างปลอดภัย",
+    "proj8_cat": "การศึกษา",
+    "proj8_title": "แพลตฟอร์มเรียนออนไลน์",
+    "proj8_desc": "แพลตฟอร์มคอร์สเรียนสมัยใหม่ พร้อมวิดีโอเรียน ติดตามความคืบหน้า และแดชบอร์ดสำหรับผู้สอน",
+    "proj9_cat": "ฟินเทค",
+    "proj9_title": "แอปกระเป๋าคริปโต",
+    "proj9_desc": "แนวคิดกระเป๋าเงินมือถือที่ปลอดภัย พร้อมติดตามพอร์ตการลงทุน สวอปทันที และเข้าใช้ด้วยไบโอเมตริก"
+  },
+  "ar": {
+    "proj7_cat": "الضيافة",
+    "proj7_title": "منصة حجز الفنادق",
+    "proj7_desc": "محرك حجز يركز على التحويل مع توفر مباشر ومقارنة الغرف ودفع آمن.",
+    "proj8_cat": "التعليم",
+    "proj8_title": "منصة التعلم الإلكتروني",
+    "proj8_desc": "منصة دورات حديثة مع دروس فيديو وتتبع التقدم ولوحات تحكم للمدربين.",
+    "proj9_cat": "التقنية المالية",
+    "proj9_title": "تطبيق محفظة عملات رقمية",
+    "proj9_desc": "محفظة محمولة آمنة مع تتبع المحفظة والتبديل الفوري والوصول بالبصمة."
+  },
+  "fr": {
+    "proj7_cat": "HÔTELLERIE",
+    "proj7_title": "Plateforme de réservation d'hôtels",
+    "proj7_desc": "Un moteur de réservation orienté conversion avec disponibilités en direct, comparaison des chambres et paiement sécurisé.",
+    "proj8_cat": "ÉDUCATION",
+    "proj8_title": "Plateforme d'apprentissage en ligne",
+    "proj8_desc": "Une plateforme de cours moderne avec leçons vidéo, suivi de progression et tableaux de bord formateurs.",
+    "proj9_cat": "FINTECH",
+    "proj9_title": "Application portefeuille crypto",
+    "proj9_desc": "Un portefeuille mobile sécurisé avec suivi du portefeuille, échanges instantanés et accès biométrique."
+  }
+};
+  for (const l in x){ if(!window.I18N[l]) window.I18N[l]={}; Object.assign(window.I18N[l], x[l]); }
+})();
