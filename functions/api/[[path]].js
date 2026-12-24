@@ -86,7 +86,7 @@ export async function onRequest({request,env,next}){
     return json({proposals:(await q.all()).results});
    }
    if(route==="documents"){
-    const rows=await env.DB.prepare("SELECT id,title,category,client_id,project_id,file_url,mime_type,notes,created_by,created_at FROM documents ORDER BY created_at DESC LIMIT 200").all();
+    const rows=broad?await env.DB.prepare("SELECT id,title,category,client_id,project_id,file_url,mime_type,notes,created_by,created_at FROM documents ORDER BY created_at DESC LIMIT 200").all():await env.DB.prepare("SELECT id,title,category,client_id,project_id,file_url,mime_type,notes,created_by,created_at FROM documents WHERE created_by=? ORDER BY created_at DESC LIMIT 200").bind(user.id).all();
     return json({documents:rows.results});
    }
    if(route==="reports"){
