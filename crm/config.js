@@ -1,7 +1,2 @@
-/* BS VYNE CRM / ERM public client configuration.
-   Only the Supabase project URL and publishable key belong here.
-   NEVER put a Supabase secret/service_role key in this file. */
-window.BSVYNE_CRM_CONFIG = {
-  supabaseUrl: "",
-  supabasePublishableKey: ""
-};
+/* No browser-side secrets or third-party database keys. Authentication is handled by Cloudflare Access. */
+window.BSVYNE_CRM_CONFIG = Object.freeze({ apiBase: "/api" });
