@@ -3,7 +3,7 @@ compatibility_date = "2026-12-24"
 pages_build_output_dir = "."
 
 [vars]
-ACCESS_AUD = "SET_AFTER_ACCESS_APP_CREATION"
+ACCESS_AUD = "1191c312c2d8358132aaf8307df427fe57d3ddcb2105732025c148ac77082578"
 
 [[d1_databases]]
 binding = "DB"
