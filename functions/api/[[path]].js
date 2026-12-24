@@ -26,11 +26,12 @@ export async function onRequest({request,env,next}){
   const route=u.pathname.slice(5).replace(/^\/+|\/+$/g,"");
   if(request.method==="GET"&&route==="me")return json({profile:user});
   if(request.method==="GET"&&route==="dashboard"){
+   const fullScope=["owner","admin","manager"].includes(user.role);
    const [l,c,p,t,i,e]=await Promise.all([
-    env.DB.prepare("SELECT id,full_name,company_name,email,service_interest,status,estimated_value,created_at FROM leads ORDER BY created_at DESC LIMIT 100").all(),
-    env.DB.prepare("SELECT id,company_name,contact_name,email,status,created_at FROM clients ORDER BY created_at DESC LIMIT 100").all(),
-    env.DB.prepare("SELECT id,name,status,budget,due_date,client_id FROM projects ORDER BY created_at DESC LIMIT 100").all(),
-    env.DB.prepare("SELECT id,title,status,priority,due_date FROM tasks ORDER BY created_at DESC LIMIT 100").all(),
+    fullScope?env.DB.prepare("SELECT id,full_name,company_name,email,service_interest,status,estimated_value,created_at FROM leads ORDER BY created_at DESC LIMIT 100").all():env.DB.prepare("SELECT id,full_name,company_name,email,service_interest,status,estimated_value,created_at FROM leads WHERE assigned_to=? OR created_by=? ORDER BY created_at DESC LIMIT 100").bind(user.id,user.id).all(),
+    fullScope?env.DB.prepare("SELECT id,company_name,contact_name,email,status,created_at FROM clients ORDER BY created_at DESC LIMIT 100").all():env.DB.prepare("SELECT id,company_name,contact_name,email,status,created_at FROM clients WHERE owner_id=? OR created_by=? ORDER BY created_at DESC LIMIT 100").bind(user.id,user.id).all(),
+    fullScope?env.DB.prepare("SELECT id,name,status,budget,due_date,client_id FROM projects ORDER BY created_at DESC LIMIT 100").all():env.DB.prepare("SELECT id,name,status,budget,due_date,client_id FROM projects WHERE owner_id=? OR created_by=? ORDER BY created_at DESC LIMIT 100").bind(user.id,user.id).all(),
+    fullScope?env.DB.prepare("SELECT id,title,status,priority,due_date FROM tasks ORDER BY created_at DESC LIMIT 100").all():env.DB.prepare("SELECT id,title,status,priority,due_date FROM tasks WHERE assigned_to=? OR created_by=? ORDER BY created_at DESC LIMIT 100").bind(user.id,user.id).all(),
     ["owner","admin","finance"].includes(user.role)?env.DB.prepare("SELECT id,invoice_number,total,status,due_date FROM invoices ORDER BY created_at DESC LIMIT 100").all():Promise.resolve({results:[]}),
     ["owner","admin","finance"].includes(user.role)?env.DB.prepare("SELECT id,amount,category,spent_on FROM expenses ORDER BY spent_on DESC LIMIT 100").all():Promise.resolve({results:[]})
    ]);
@@ -41,6 +42,7 @@ export async function onRequest({request,env,next}){
    const rows=await env.DB.prepare("SELECT id,email,full_name,role,active,created_at FROM profiles ORDER BY full_name").all();return json({team:rows.results});
   }
   if(request.method==="POST"&&(route==="leads"||route==="clients")){
+   if(!["owner","admin","manager","employee"].includes(user.role))return json({error:"Your role cannot create CRM records"},403);
    const size=Number(request.headers.get("content-length")||0);if(size>16000)return json({error:"Request too large"},413);
    let x;try{x=await request.json()}catch{return json({error:"Invalid JSON"},400)}
    const id=crypto.randomUUID();
