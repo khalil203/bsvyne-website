@@ -18,9 +18,3 @@ database_id = "c441ee1f-76cc-4285-9b75-5ca9de3a80be"
 
 [env.preview.vars]
 ACCESS_AUD = "1191c312c2d8358132aaf8307df427fe57d3ddcb2105732025c148ac77082578"
-
-[observability]
-enabled = true
-
-[observability.traces]
-enabled = true
