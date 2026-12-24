@@ -1,56 +1,42 @@
 # BS VYNE CRM / ERM
 
-Private internal business application served from the existing BS VYNE website at `/crm/`. It shares the existing GitHub repository, Cloudflare Pages deployment and phoenix identity. It is not linked from public navigation.
+Private internal workspace at `/crm/` in the existing BS VYNE website repository and Cloudflare Pages project. It is not linked from public navigation.
 
-## Current implementation
+## Architecture
 
-- Email/password sign-in through Supabase Auth REST endpoints.
-- Invitation-only access; public signup is not implemented.
-- Trusted authorization role is read from Supabase `app_metadata.role`, never user-editable `user_metadata`.
-- Role-aware navigation for owner, admin, manager, employee and finance.
-- Live dashboard, lead creation/list, client creation/list, projects/tasks overview and finance summary.
-- Database schema and row-level security policies in `/supabase/schema.sql`.
-- Responsive dark BS VYNE visual identity; existing public website files are not replaced.
+- Cloudflare Pages serves the existing public site and private CRM route.
+- Pages Functions expose same-origin endpoints under `/api/*`.
+- Cloudflare Access protects `bsvyne.pages.dev/crm/*` with identity login.
+- The API verifies the Cloudflare Access JWT signature, issuer, audience and expiry before reading D1.
+- Cloudflare D1 stores business records. The browser has no database credentials.
+- GitHub feature branch `feature/bsvyne-crm-erm` isolates this work from production.
 
-## Required setup before use
+## Database
 
-A dedicated Supabase project for BS VYNE is required. Do not reuse a database belonging to another product or business.
+Apply `crm/migrations/0001_initial.sql` to the dedicated D1 database `bsvyne-crm-erm`. The migration creates profiles, leads, clients, projects, tasks, invoices, expenses, activities and support tickets. The first owner profile is provisioned separately after the Access application and policy are configured.
 
-1. Create a Supabase project named `bsvyne-crm-erm` in the preferred region.
-2. In the SQL Editor, apply the complete contents of `supabase/schema.sql`.
-3. In Authentication settings, disable public sign-ups. Create the first owner account through the dashboard/admin invitation flow.
-4. Set the first user's trusted `app_metadata.role` to `owner`. Add a matching row to `public.profiles` with the same auth user UUID, full name and role.
-5. Add other users through invitations and set their trusted app metadata role to one of `admin`, `manager`, `employee` or `finance`. Insert their matching profile rows.
-6. Copy the project URL and its **publishable** key (starts with `sb_publishable_`) into `crm/config.js`.
-7. Deploy the feature branch to a preview first, test login, role access and RLS, then merge to `main` when verified.
+## Cloudflare configuration
 
-Example config:
+The root `wrangler.toml` binds D1 as `DB`. Set `ACCESS_AUD` to the audience tag returned by the CRM's Cloudflare Access application. The Access issuer is the existing account organization domain `dawn-credit-f732.cloudflareaccess.com`.
 
-```js
-window.BSVYNE_CRM_CONFIG = {
-  supabaseUrl: "https://YOUR_PROJECT_REF.supabase.co",
-  supabasePublishableKey: "sb_publishable_YOUR_PUBLIC_KEY"
-};
-```
+Do not add service tokens, API tokens, private keys or database passwords to Git. The CRM is not ready for sign-in until Access, the audience variable, database migration and owner profile are configured and a preview deployment has passed tests.
 
-The publishable key is designed for browser use. Never add a secret key, legacy service_role key, database password, or personal access token to this repository.
+## Current functionality
 
-## Roles
+- Cloudflare Access sign-in (no separate password database).
+- Role-based profile checks (owner, admin, manager, employee, finance).
+- Dashboard, lead and client creation/listing, project/task overview and finance summary.
+- Finance API endpoints restricted to owner/admin/finance.
+- Responsive dark BS VYNE branding using the existing phoenix logo.
 
-| Role | Access |
-|---|---|
-| owner | Full business and team administration |
-| admin | Business administration, except owner-level account control |
-| manager | CRM, clients, projects, tasks, support and reports |
-| employee | Assigned/created operational records |
-| finance | Financial records and assigned/created CRM context |
+## Security and release gates
 
-Finance data is restricted to owner/admin/finance. Team roles are supplied through trusted Auth app metadata and must match the profiles table.
+- A hidden URL is not security; Cloudflare Access and API JWT verification are the boundary.
+- Every API request is authenticated and matched to an active D1 profile.
+- Mutations require same-origin requests and server-side validation.
+- Finance reads are role-restricted on the server.
+- Do not deploy this branch to production or merge to `main` until Access policies, D1 bindings, owner provisioning, preview tests and a security review are complete.
 
-## Important security note
+## Remaining build work
 
-The route is not a secret. Search-engine directives and the absence of a public navigation link reduce discovery only; they are not access control. The real boundary is Supabase Auth plus RLS on every exposed table. The schema intentionally does not enable a client portal or public lead intake. Those should be implemented as separate, explicitly scoped flows.
-
-## Current limitations / next build stage
-
-The first release is the secure application foundation and core CRM capture. Project/task editing, invoices, expenses, employee administration, support workflows, document storage, audit logs, automations, reporting exports and client portal require their own UI and additional tested policies before production use.
+Edit/update flows, projects/tasks creation and assignment, invoice/expense entry, team administration, support ticket management, document storage, automation, analytics exports and a client portal are not complete.
