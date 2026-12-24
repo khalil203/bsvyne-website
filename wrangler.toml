@@ -10,6 +10,15 @@ binding = "DB"
 database_name = "bsvyne-crm-erm"
 database_id = "5ab014ab-a0fb-477b-86e7-f9003059a963"
 
+# Pages preview deployments use an isolated test database.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "bsvyne-crm-preview"
+database_id = "c441ee1f-76cc-4285-9b75-5ca9de3a80be"
+
+[env.preview.vars]
+ACCESS_AUD = "1191c312c2d8358132aaf8307df427fe57d3ddcb2105732025c148ac77082578"
+
 [observability]
 enabled = true
 
