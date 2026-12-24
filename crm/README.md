@@ -62,7 +62,7 @@ Never expose D1 credentials, Cloudflare API tokens or other secrets in browser c
 ## Preview and release
 
 Current protected preview:
-`https://f7e989d5.bsvyne.pages.dev/crm/`
+`https://feature-bsvyne-crm-erm.bsvyne.pages.dev/crm/`
 
 The preview build passed and reports `uses_functions=true`. It is bound to the preview D1 database and Access audience. Temporary SQL tests for lead/client and operational module inserts, status updates, dashboard/report queries and cleanup passed.
 
