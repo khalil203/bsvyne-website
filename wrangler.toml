@@ -9,3 +9,9 @@ ACCESS_AUD = "1191c312c2d8358132aaf8307df427fe57d3ddcb2105732025c148ac77082578"
 binding = "DB"
 database_name = "bsvyne-crm-erm"
 database_id = "5ab014ab-a0fb-477b-86e7-f9003059a963"
+
+[observability]
+enabled = true
+
+[observability.traces]
+enabled = true
