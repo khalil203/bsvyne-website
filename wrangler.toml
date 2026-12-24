@@ -1,0 +1,11 @@
+name = "bsvyne-pages"
+compatibility_date = "2026-12-24"
+pages_build_output_dir = "."
+
+[vars]
+ACCESS_AUD = "SET_AFTER_ACCESS_APP_CREATION"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "bsvyne-crm-erm"
+database_id = "5ab014ab-a0fb-477b-86e7-f9003059a963"
