@@ -143,13 +143,13 @@ export async function onRequest({request,env,next}){
    return json({id},201);
   }
   if(request.method==="PATCH"){
-   const match=route.match(/^(projects|tasks|support|campaigns|proposals|invoices|expenses|leads|clients)\/([a-zA-Z0-9-]+)$/);
+   const match=route.match(/^(projects|tasks|support|campaigns|proposals|invoices|leads|clients)\/([a-zA-Z0-9-]+)$/);
    if(!match)return json({error:"Not found"},404);
    const tableName=match[1],recordId=match[2];
    const access={
     projects:["owner","admin","manager"],tasks:["owner","admin","manager","employee"],support:["owner","admin","manager","employee"],
     campaigns:["owner","admin","manager"],proposals:["owner","admin","manager"],invoices:["owner","admin","finance"],
-    expenses:["owner","admin","finance"],leads:["owner","admin","manager","employee"],clients:["owner","admin","manager","employee"]
+    leads:["owner","admin","manager","employee"],clients:["owner","admin","manager","employee"]
    };
    if(!access[tableName].includes(user.role))return json({error:"Your role cannot update this record"},403);
    let x;try{x=await request.json()}catch{return json({error:"Invalid JSON"},400)}
@@ -160,15 +160,23 @@ export async function onRequest({request,env,next}){
     campaigns:["name","client_id","platform","objective","status","budget","start_date","end_date","notes"],
     proposals:["quote_number","client_id","project_id","title","status","subtotal","tax","total","valid_until","notes"],
     invoices:["client_id","project_id","status","subtotal","tax","total","due_date","issued_at","paid_at","notes"],
-    expenses:["category","description","vendor","amount","spent_on","receipt_path"],
     leads:["full_name","company_name","email","phone","service_interest","source","status","estimated_value","notes","assigned_to"],
     clients:["company_name","contact_name","email","phone","website","industry","status","notes","owner_id"]
    };
    const entries=Object.entries(x).filter(([k])=>allowed[tableName].includes(k));
    if(!entries.length)return json({error:"No editable fields supplied"},400);
    const sets=entries.map(([k])=>k+"=?").join(",");
-   const values=entries.map(([k,v])=>["budget","subtotal","tax","total","estimated_value","amount"].includes(k)?Math.max(0,Number(v)||0):(v===null?null:String(v).slice(0,4000)));
-   await env.DB.prepare("UPDATE "+tableName+" SET "+sets+",updated_at=CURRENT_TIMESTAMP WHERE id=?").bind(...values,recordId).run();
+   const values=entries.map(([k,v])=>["budget","subtotal","tax","total","estimated_value"].includes(k)?Math.max(0,Number(v)||0):(v===null?null:String(v).slice(0,4000)));
+   const actualTable=tableName==="support"?"support_tickets":tableName;
+   let where="id=?";const scope=[];
+   if(user.role==="employee"&&["tasks","support","leads","clients"].includes(tableName)){
+    if(tableName==="clients")where+=" AND (owner_id=? OR created_by=?)";
+    else if(tableName==="leads")where+=" AND (assigned_to=? OR created_by=?)";
+    else where+=" AND (assigned_to=? OR created_by=?)";
+    scope.push(user.id,user.id);
+   }
+   const result=await env.DB.prepare("UPDATE "+actualTable+" SET "+sets+",updated_at=CURRENT_TIMESTAMP WHERE "+where).bind(...values,recordId,...scope).run();
+   if(!result.meta?.changes)return json({error:"Record not found or not assigned to you"},404);
    return json({updated:true,id:recordId});
   }
   return json({error:"Not found"},404);
