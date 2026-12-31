@@ -955,3 +955,92 @@ h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height
 .btn-red:hover::after,.btn-ghost:hover::after{transform:rotate(18deg) translateX(520%)}
 @media(max-width:640px){.phoenix-core{transform:translateZ(20px)}.phoenix-core img{animation-duration:8s}.phoenix-particles{opacity:.28;animation-duration:28s}.svc-card{transform:none}}
 @media(prefers-reduced-motion:reduce){.phoenix-core img,.phoenix-orbit,.phoenix-particles{animation:none!important}.svc-card,.pf-card,.phoenix-core{transition:none!important;transform:none!important}.btn-red::after,.btn-ghost::after{display:none}}
+
+
+/* ===== INTERACTIVE 3D / UX PASS ===== */
+.phoenix-stage{
+  pointer-events:auto;
+  touch-action:pan-y;
+  cursor:grab;
+  --tilt-x:0deg;
+  --tilt-y:0deg;
+  --pointer-x:50%;
+  --pointer-y:50%;
+  transform-style:preserve-3d;
+}
+.phoenix-stage.is-dragging{cursor:grabbing}
+.phoenix-core{
+  animation:phoenix-hover-3d 7s ease-in-out infinite;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.phoenix-core img{animation:none;transform:translateZ(46px) scale(1.015)}
+@keyframes phoenix-hover-3d{
+  0%,100%{transform:translate3d(0,0,22px) rotateX(calc(2deg + var(--tilt-x))) rotateY(calc(-7deg + var(--tilt-y)))}
+  50%{transform:translate3d(0,-15px,62px) rotateX(calc(-2deg + var(--tilt-x))) rotateY(calc(7deg + var(--tilt-y)))}
+}
+/* Preserve the elliptical 3D planes while each orbit rotates. */
+.orbit-one{animation:orbit-3d-a 19s linear infinite}
+.orbit-two{animation:orbit-3d-b 25s linear infinite reverse}
+.orbit-three{animation:orbit-3d-c 33s linear infinite}
+@keyframes orbit-3d-a{
+  from{transform:translate(-50%,-50%) rotateX(68deg) rotateY(12deg) rotateZ(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(68deg) rotateY(12deg) rotateZ(360deg)}
+}
+@keyframes orbit-3d-b{
+  from{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(360deg)}
+}
+@keyframes orbit-3d-c{
+  from{transform:translate(-50%,-50%) rotateX(18deg) rotateY(68deg) rotateZ(0deg)}
+  to{transform:translate(-50%,-50%) rotateX(18deg) rotateY(68deg) rotateZ(360deg)}
+}
+.phoenix-orbit{backface-visibility:visible;will-change:transform}
+.phoenix-orbit::after{
+  content:"";position:absolute;left:50%;top:-5px;width:9px;height:9px;
+  border-radius:50%;background:#fff;transform:translateX(-50%);
+  box-shadow:0 0 8px #fff,0 0 20px rgba(236,30,48,.95),0 0 34px rgba(236,30,48,.55);
+}
+.orbit-two::after{background:#ef3348;box-shadow:0 0 9px #ef3348,0 0 24px rgba(239,51,72,.8)}
+.orbit-three::after{background:#d9e2f4;box-shadow:0 0 9px #d9e2f4,0 0 22px rgba(217,226,244,.7)}
+.phoenix-particles{transform:translateZ(85px);filter:drop-shadow(0 0 8px rgba(212,23,42,.22))}
+.svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card{
+  transform-style:preserve-3d;
+  transition:transform .24s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s;
+}
+.svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card{
+  transform:perspective(900px) rotateX(var(--ux-rx,0deg)) rotateY(var(--ux-ry,0deg)) translateY(var(--ux-lift,0px));
+}
+.svc-card::after,.pf-card::after,.proj-card::after,.content-block::after,.solution-card::after,.why-card::after,.trust-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:radial-gradient(circle at var(--ux-x,50%) var(--ux-y,50%),rgba(255,70,90,.14),transparent 58%);
+  opacity:0;transition:opacity .25s;
+}
+.svc-card:hover,.pf-card:hover,.proj-card:hover,.content-block:hover,.solution-card:hover,.why-card:hover,.trust-card:hover{
+  --ux-lift:-6px;
+  border-color:rgba(236,30,48,.48);
+  box-shadow:0 20px 48px rgba(0,0,0,.36),0 0 28px rgba(212,23,42,.1);
+}
+.svc-card:hover::after,.pf-card:hover::after,.proj-card:hover::after,.content-block:hover::after,.solution-card:hover::after,.why-card:hover::after,.trust-card:hover::after{opacity:1}
+.svc-card>*,.pf-card>*,.proj-card>*,.content-block>*,.solution-card>*,.why-card>*,.trust-card>*{position:relative;z-index:1}
+.reading-progress{
+  position:fixed;z-index:9999;top:0;left:0;width:100%;height:2px;
+  transform:scaleX(0);transform-origin:left center;
+  background:linear-gradient(90deg,#7d0a12,#ed1c32,#f4f6fb);
+  box-shadow:0 0 12px rgba(236,30,48,.65);pointer-events:none;
+}
+html[dir="rtl"] .reading-progress{transform-origin:right center}
+.hamburger:focus-visible,.nav-link:focus-visible,.btn:focus-visible{outline-offset:5px}
+@media(max-width:640px){
+  .phoenix-stage{cursor:grab;opacity:.34}
+  .phoenix-core{animation-duration:9s}
+  .phoenix-core img{transform:translateZ(24px)}
+  .phoenix-orbit::after{width:6px;height:6px;top:-3px}
+  .svc-card:active,.pf-card:active,.proj-card:active{transform:scale(.985)}
+}
+@media(prefers-reduced-motion:reduce){
+  .phoenix-core,.phoenix-core img,.phoenix-orbit,.phoenix-particles{animation:none!important}
+  .phoenix-stage{cursor:default}
+  .svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card{transform:none!important;transition:none!important}
+  .reading-progress{box-shadow:none}
+}
