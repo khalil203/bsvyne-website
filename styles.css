@@ -926,3 +926,32 @@ h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
 }
+
+
+/* Cinematic interaction layer: depth, light and motion */
+.phoenix-stage{perspective:1100px;transform-style:preserve-3d;--pointer-x:50%;--pointer-y:50%;--tilt-x:0deg;--tilt-y:0deg}
+.phoenix-stage::before{content:"";position:absolute;inset:5%;z-index:3;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse at var(--pointer-x) var(--pointer-y),rgba(255,75,91,.2),transparent 34%);opacity:.65;transition:opacity .35s}
+.phoenix-core{transform-style:preserve-3d;transform:translateZ(46px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));transition:transform .28s cubic-bezier(.2,.7,.2,1),filter .3s;filter:drop-shadow(0 0 24px rgba(212,23,42,.22))}
+.phoenix-core img{transform:translateZ(28px);filter:drop-shadow(0 12px 24px rgba(0,0,0,.35));animation:phoenix-float 6s ease-in-out infinite}
+.phoenix-orbit{transform-style:preserve-3d;will-change:transform}
+.orbit-one{animation:orbit-drift-one 17s linear infinite}
+.orbit-two{animation:orbit-drift-two 23s linear infinite}
+.orbit-three{animation:orbit-drift-three 29s linear infinite}
+.phoenix-particles{transform:translateZ(65px);background-image:radial-gradient(circle,rgba(255,105,119,.95) 0 1px,transparent 2px),radial-gradient(circle,rgba(220,225,240,.75) 0 1px,transparent 2px),radial-gradient(circle,rgba(212,23,42,.8) 0 1.5px,transparent 2.5px);background-size:73px 91px,109px 127px,151px 137px;animation:particle-drift 18s linear infinite;opacity:.6}
+@keyframes phoenix-float{0%,100%{transform:translate3d(0,0,28px) rotateZ(-1deg)}50%{transform:translate3d(0,-12px,42px) rotateZ(1deg)}}
+@keyframes orbit-drift-one{to{transform:rotateZ(360deg) rotateX(8deg)}}
+@keyframes orbit-drift-two{to{transform:rotateZ(-360deg) rotateY(12deg)}}
+@keyframes orbit-drift-three{to{transform:rotateZ(360deg) rotateX(-10deg)}}
+@keyframes particle-drift{to{background-position:0 -180px,100px 0,-80px 150px}}
+.svc-card{position:relative;overflow:hidden;transform:perspective(700px) rotateX(var(--card-rx,0deg)) rotateY(var(--card-ry,0deg)) translateZ(0);transition:transform .22s ease,border-color .25s,box-shadow .25s;transform-style:preserve-3d}
+.svc-card::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--glow-x,50%) var(--glow-y,50%),rgba(255,72,91,.16),transparent 55%);opacity:0;transition:opacity .25s}
+.svc-card:hover{border-color:rgba(236,30,48,.55);box-shadow:0 18px 42px rgba(0,0,0,.28),0 0 28px rgba(212,23,42,.12)}
+.svc-card:hover::after{opacity:1}
+.svc-card>*{position:relative;z-index:1}
+.pf-card{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .3s}
+.pf-card:hover{transform:perspective(900px) translateY(-8px) rotateX(2deg) rotateY(-2deg);box-shadow:0 22px 46px rgba(0,0,0,.38)}
+.btn-red,.btn-ghost{position:relative;overflow:hidden}
+.btn-red::after,.btn-ghost::after{content:"";position:absolute;inset:-60% auto -60% -45%;width:35%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.2),transparent);transform:rotate(18deg) translateX(-180%);transition:transform .65s ease;pointer-events:none}
+.btn-red:hover::after,.btn-ghost:hover::after{transform:rotate(18deg) translateX(520%)}
+@media(max-width:640px){.phoenix-core{transform:translateZ(20px)}.phoenix-core img{animation-duration:8s}.phoenix-particles{opacity:.28;animation-duration:28s}.svc-card{transform:none}}
+@media(prefers-reduced-motion:reduce){.phoenix-core img,.phoenix-orbit,.phoenix-particles{animation:none!important}.svc-card,.pf-card,.phoenix-core{transition:none!important;transform:none!important}.btn-red::after,.btn-ghost::after{display:none}}
