@@ -250,42 +250,61 @@
   });
   start();
 
-  // Pointer-driven 3D depth and lighting, only on devices with a precise hover pointer.
+  // Interactive 3D stage: pointer parallax on desktop, drag rotation on touch.
   const hero = host.closest('.hero');
-  if (hero && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    hero.addEventListener('pointermove', event => {
-      const rect = hero.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / Math.max(1, rect.width) - 0.5) * 2;
-      const y = ((event.clientY - rect.top) / Math.max(1, rect.height) - 0.5) * 2;
-      host.style.setProperty('--pointer-x', (x * 50 + 50).toFixed(1) + '%');
-      host.style.setProperty('--pointer-y', (y * 50 + 50).toFixed(1) + '%');
-      host.style.setProperty('--tilt-x', (-y * 7).toFixed(2) + 'deg');
-      host.style.setProperty('--tilt-y', (x * 9).toFixed(2) + 'deg');
-    }, { passive: true });
-    hero.addEventListener('pointerleave', () => {
-      host.style.setProperty('--tilt-x', '0deg');
-      host.style.setProperty('--tilt-y', '0deg');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let dragging = false, startX = 0, startY = 0, dragX = 0, dragY = 0;
+  let baseX = 0, baseY = 0;
+  const applyStagePose = () => {
+    host.style.setProperty('--tilt-x', (baseX + dragY).toFixed(2) + 'deg');
+    host.style.setProperty('--tilt-y', (baseY + dragX).toFixed(2) + 'deg');
+  };
+  host.addEventListener('pointerdown', event => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragging = true;
+    startX = event.clientX;
+    startY = event.clientY;
+    host.classList.add('is-dragging');
+    if (host.setPointerCapture) host.setPointerCapture(event.pointerId);
+  }, { passive: true });
+  host.addEventListener('pointermove', event => {
+    const rect = host.getBoundingClientRect();
+    pointerX = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+    pointerY = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+    host.style.setProperty('--pointer-x', (pointerX * 100 + 50).toFixed(1) + '%');
+    host.style.setProperty('--pointer-y', (pointerY * 100 + 50).toFixed(1) + '%');
+    if (dragging) {
+      dragX = Math.max(-16, Math.min(16, (event.clientX - startX) * 0.12));
+      dragY = Math.max(-12, Math.min(12, (event.clientY - startY) * -0.10));
+      applyStagePose();
+    } else if (finePointer) {
+      baseX = Math.max(-7, Math.min(7, -pointerY * 12));
+      baseY = Math.max(-9, Math.min(9, pointerX * 16));
+      applyStagePose();
+    }
+  }, { passive: true });
+  const releaseStage = () => {
+    dragging = false;
+    dragX = 0;
+    dragY = 0;
+    baseX = 0;
+    baseY = 0;
+    host.classList.remove('is-dragging');
+    applyStagePose();
+  };
+  host.addEventListener('pointerup', releaseStage, { passive: true });
+  host.addEventListener('pointercancel', releaseStage, { passive: true });
+  host.addEventListener('lostpointercapture', releaseStage, { passive: true });
+  host.addEventListener('pointerleave', () => {
+    if (!dragging) {
+      baseX = 0;
+      baseY = 0;
+      applyStagePose();
       host.style.setProperty('--pointer-x', '50%');
       host.style.setProperty('--pointer-y', '50%');
-    }, { passive: true });
-  }
+    }
+  }, { passive: true });
 
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    document.querySelectorAll('.svc-card').forEach(card => {
-      card.addEventListener('pointermove', event => {
-        const rect = card.getBoundingClientRect();
-        const x = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
-        const y = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
-        card.style.setProperty('--card-rx', (-y * 5).toFixed(2) + 'deg');
-        card.style.setProperty('--card-ry', (x * 6).toFixed(2) + 'deg');
-        card.style.setProperty('--glow-x', (x * 100 + 50).toFixed(1) + '%');
-        card.style.setProperty('--glow-y', (y * 100 + 50).toFixed(1) + '%');
-      }, { passive: true });
-      card.addEventListener('pointerleave', () => {
-        card.style.setProperty('--card-rx', '0deg');
-        card.style.setProperty('--card-ry', '0deg');
-      }, { passive: true });
-    });
-  }
-
+  // Keep the decorative WebGL layer responsive without running it off-screen.
+  host.setAttribute('aria-label', 'Interactive 3D BS VYNE phoenix emblem. Drag to rotate.');
 })();
