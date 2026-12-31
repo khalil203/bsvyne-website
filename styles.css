@@ -1044,3 +1044,5 @@ html[dir="rtl"] .reading-progress{transform-origin:right center}
   .svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card{transform:none!important;transition:none!important}
   .reading-progress{box-shadow:none}
 }
+
+.phoenix-stage{z-index:3}
