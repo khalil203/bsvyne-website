@@ -29,6 +29,23 @@
         hamburger.setAttribute('aria-expanded', 'false');
       });
     });
+    if (!drawer.id) drawer.id = 'mobile-navigation';
+    hamburger.setAttribute('aria-controls', drawer.id);
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && drawer.classList.contains('open')) {
+        drawer.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (drawer.classList.contains('open') && !drawer.contains(event.target) && !hamburger.contains(event.target)) {
+        drawer.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   // Desktop lang dropdown
@@ -214,4 +231,46 @@
     window.addEventListener('scroll', () => { topBtn.classList.toggle('show', window.scrollY > 600); }, { passive: true });
     topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
+
+  // Shared interaction layer: tactile card depth, soft spotlight and scroll progress.
+  const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (motionOK && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    const tiltTargets = document.querySelectorAll('.svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card');
+    tiltTargets.forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+        const y = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+        card.style.setProperty('--ux-rx', (-y * 4.5).toFixed(2) + 'deg');
+        card.style.setProperty('--ux-ry', (x * 5.5).toFixed(2) + 'deg');
+        card.style.setProperty('--ux-x', (x * 100 + 50).toFixed(1) + '%');
+        card.style.setProperty('--ux-y', (y * 100 + 50).toFixed(1) + '%');
+      }, { passive: true });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--ux-rx', '0deg');
+        card.style.setProperty('--ux-ry', '0deg');
+      }, { passive: true });
+    });
+  }
+
+  // Lightweight reading progress indicator, updated with a passive scroll listener.
+  const progress = document.createElement('div');
+  progress.className = 'reading-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(progress);
+  let progressQueued = false;
+  const updateProgress = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    progress.style.transform = 'scaleX(' + Math.max(0, Math.min(1, window.scrollY / max)) + ')';
+    progressQueued = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!progressQueued) {
+      progressQueued = true;
+      window.requestAnimationFrame(updateProgress);
+    }
+  }, { passive: true });
+  window.addEventListener('resize', updateProgress, { passive: true });
+  updateProgress();
+
 })();
