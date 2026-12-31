@@ -8,7 +8,7 @@
   Object.assign(canvas.style,{position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'1',pointerEvents:'none'});
   host.prepend(canvas);
   const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power'});
-  if(!gl) return;
+  if(!gl){canvas.remove();return;}
   const vs='attribute vec3 p; uniform mat4 m; void main(){gl_Position=m*vec4(p,1.0); gl_PointSize=2.0;}';
   const fs='precision mediump float; uniform vec4 c; void main(){gl_FragColor=c;}';
   const shader=(type,src)=>{const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);return s;};
