@@ -793,3 +793,13 @@ h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height
 @keyframes orbit-one-spin{from{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-22deg)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(338deg)}}
 @keyframes orbit-two-spin{from{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(0deg)}to{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(360deg)}}
 @keyframes orbit-three-spin{from{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(28deg)}to{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(388deg)}}
+
+/* Keep headline copy crisp against the animated phoenix on mid-size screens. */
+@media(min-width:901px){
+  .hero-brand{position:relative;z-index:5;padding:22px 34px 24px 0;border-radius:18px;background:linear-gradient(90deg,rgba(5,6,10,.96) 0%,rgba(5,6,10,.88) 64%,rgba(5,6,10,.22) 100%)}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .phoenix-stage{right:-9%;width:48vw;opacity:.34}
+  .hero-inner{grid-template-columns:1.1fr .65fr}
+  .hero-founder{max-width:250px}
+}
