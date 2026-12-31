@@ -785,3 +785,11 @@ h1,h2,h3,h4,.display{font-family:var(--font-display);font-weight:800;line-height
 @media(max-width:900px){.phoenix-stage{right:-12%;width:70vw;height:70vw;opacity:.62}.hero-inner{grid-template-columns:1fr;gap:32px}.hero-founder{justify-self:start;max-width:300px}.hero-shade{background:linear-gradient(90deg,rgba(5,6,10,.97),rgba(5,6,10,.72)),linear-gradient(0deg,#05060a 0%,transparent 45%)}}
 @media(max-width:600px){.hero{min-height:760px}.phoenix-stage{top:34%;right:-20%;width:100vw;height:100vw;opacity:.42}.hero-inner{padding-top:48px;padding-bottom:42px}.hero-brand{max-width:90%}.hero-crest{width:145px}.hero-wordmark{font-size:clamp(43px,13vw,64px)}.hero-founder{margin-top:150px}.phoenix-caption{font-size:7px;letter-spacing:.16em}}
 @media(prefers-reduced-motion:reduce){.phoenix-core,.phoenix-orbit,.phoenix-particles,.hero-brand,.hero-founder{animation:none!important}.reveal{opacity:1;transform:none;transition:none}.svc-card,.pf-card{transition:none}}
+
+/* Keep the orbit rings visibly moving even when WebGL is unavailable. */
+.orbit-one{animation:orbit-one-spin 22s linear infinite}
+.orbit-two{animation:orbit-two-spin 29s linear infinite}
+.orbit-three{animation:orbit-three-spin 36s linear infinite}
+@keyframes orbit-one-spin{from{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-22deg)}to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(338deg)}}
+@keyframes orbit-two-spin{from{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(0deg)}to{transform:translate(-50%,-50%) rotateX(72deg) rotateY(26deg) rotateZ(360deg)}}
+@keyframes orbit-three-spin{from{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(28deg)}to{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(388deg)}}
