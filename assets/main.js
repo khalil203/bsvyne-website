@@ -232,6 +232,53 @@
     topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
+  // Phoenix drag interaction is independent of WebGL so it also works on fallback devices.
+  const phoenixStage = document.querySelector('.phoenix-stage');
+  if (phoenixStage && motionOK) {
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let dragging = false, startX = 0, startY = 0, dragX = 0, dragY = 0;
+    let baseX = 0, baseY = 0;
+    const applyPose = () => {
+      phoenixStage.style.setProperty('--tilt-x', (baseX + dragY).toFixed(2) + 'deg');
+      phoenixStage.style.setProperty('--tilt-y', (baseY + dragX).toFixed(2) + 'deg');
+    };
+    phoenixStage.addEventListener('pointerdown', event => {
+      if (event.pointerType === 'mouse' && event.button !== 0) return;
+      dragging = true; startX = event.clientX; startY = event.clientY;
+      phoenixStage.classList.add('is-dragging');
+      if (phoenixStage.setPointerCapture) phoenixStage.setPointerCapture(event.pointerId);
+    }, { passive: true });
+    phoenixStage.addEventListener('pointermove', event => {
+      const rect = phoenixStage.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      const y = (event.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      phoenixStage.style.setProperty('--pointer-x', (x * 100 + 50).toFixed(1) + '%');
+      phoenixStage.style.setProperty('--pointer-y', (y * 100 + 50).toFixed(1) + '%');
+      if (dragging) {
+        dragX = Math.max(-16, Math.min(16, (event.clientX - startX) * 0.12));
+        dragY = Math.max(-12, Math.min(12, (event.clientY - startY) * -0.10));
+      } else if (finePointer) {
+        baseX = Math.max(-7, Math.min(7, -y * 12));
+        baseY = Math.max(-9, Math.min(9, x * 16));
+      }
+      applyPose();
+    }, { passive: true });
+    const releasePose = () => {
+      dragging = false; dragX = 0; dragY = 0; baseX = 0; baseY = 0;
+      phoenixStage.classList.remove('is-dragging'); applyPose();
+    };
+    phoenixStage.addEventListener('pointerup', releasePose, { passive: true });
+    phoenixStage.addEventListener('pointercancel', releasePose, { passive: true });
+    phoenixStage.addEventListener('lostpointercapture', releasePose, { passive: true });
+    phoenixStage.addEventListener('pointerleave', () => {
+      if (!dragging) {
+        baseX = 0; baseY = 0; applyPose();
+        phoenixStage.style.setProperty('--pointer-x', '50%');
+        phoenixStage.style.setProperty('--pointer-y', '50%');
+      }
+    }, { passive: true });
+  }
+
   // Shared interaction layer: tactile card depth, soft spotlight and scroll progress.
   const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motionOK && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
