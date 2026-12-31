@@ -1,5 +1,6 @@
 /* BS VYNE — shared interactions */
 (function () {
+  const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.querySelector('.site-header');
   const hamburger = document.querySelector('.hamburger');
   const drawer = document.querySelector('.mobile-drawer');
@@ -280,7 +281,6 @@
   }
 
   // Shared interaction layer: tactile card depth, soft spotlight and scroll progress.
-  const motionOK = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (motionOK && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const tiltTargets = document.querySelectorAll('.svc-card,.pf-card,.proj-card,.content-block,.solution-card,.why-card,.trust-card');
     tiltTargets.forEach(card => {
